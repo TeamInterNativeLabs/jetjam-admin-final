@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { useNavigate, useParams } from "react-router";
 import { toast } from "react-toastify";
+import { getUploadedPath } from "../../Utils";
 import BackButton from "../../Components/BackButton";
 import CustomButton from "../../Components/CustomButton";
 import CustomInput from "../../Components/CustomInput";
@@ -71,14 +72,16 @@ const EditPaidAlbum = () => {
       const imgForm = new FormData();
       imgForm.append("image", newImage);
       const imgRes = await uploadImage(imgForm);
-      payload.image = imgRes?.data?.data?.path;
+      payload.image = getUploadedPath(imgRes, "Image");
+      if (!payload.image) return;
     }
 
     if (newFile) {
       const fileForm = new FormData();
       fileForm.append("file", newFile);
       const fileRes = await uploadZip(fileForm);
-      payload.file = fileRes?.data?.data?.path;
+      payload.file = getUploadedPath(fileRes, "File");
+      if (!payload.file) return;
     }
 
     updatePaidAlbum(payload);
