@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { Controller, useFieldArray, useForm } from "react-hook-form"
 import { useNavigate, useParams } from "react-router"
 import { toast } from "react-toastify"
+import { getUploadedPath } from "../../Utils"
 import BackButton from "../../Components/BackButton"
 import CustomButton from "../../Components/CustomButton"
 import CustomInput from "../../Components/CustomInput"
@@ -77,14 +78,16 @@ const EditAlbum = () => {
             let image_form = new FormData()
             image_form.append("image", newImage)
             let image_res = await uploadImage(image_form)
-            payload.image = image_res?.data?.data?.path
+            payload.image = getUploadedPath(image_res, "Image")
+            if (!payload.image) return
         }
 
         if (newFile) {
             let file_form = new FormData()
             file_form.append("file", newFile)
             let file_res = await uploadAudio(file_form)
-            payload.file = file_res?.data?.data?.path
+            payload.file = getUploadedPath(file_res, "File")
+            if (!payload.file) return
         }
 
         submit(payload)

@@ -89,3 +89,13 @@ export const formatTime = (value) => {
         (digits.length > 4 ? ":" + digits.slice(4, 6) : "");
     return formatted;
 };
+// Returns the saved path from an upload mutation result, or null if the upload failed.
+// The store's apiErrorHandler already toasts JSON error messages from the server;
+// this covers failures without one (network error, proxy HTML page, missing path).
+export const getUploadedPath = (result, label = "File") => {
+    const path = result?.data?.data?.path
+    if (!path && !result?.error?.data?.message) {
+        toast.error(`${label} upload failed. Please try again.`)
+    }
+    return path || null
+}
